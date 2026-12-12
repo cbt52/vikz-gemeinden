@@ -58,9 +58,9 @@ h1{font-size:clamp(25px,4.4vw,38px);line-height:1.1;margin:10px 0 10px;font-weig
 #addr{flex:1;min-width:0;border:0;outline:none;padding:14px 8px 14px 10px;font-size:15.5px;
  color:var(--ink);background:transparent;font-family:inherit}
 #addr::placeholder{color:#8a968f}
-#clr{display:none;border:0;background:none;color:var(--soft);font-size:18px;line-height:1;
- padding:8px 6px;cursor:pointer}
-.addrbox.has #clr{display:block}
+#clr{display:none;border:0;background:none;color:var(--soft);font-size:20px;line-height:1;
+ min-width:40px;min-height:40px;align-self:stretch;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.addrbox.has #clr{display:inline-flex}
 #go{border:0;background:var(--green-2);color:#fff;padding:0 16px;align-self:stretch;
  font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;border-radius:0 11px 11px 0}
 #go:hover{background:#0f4d33}
@@ -79,6 +79,7 @@ h1{font-size:clamp(25px,4.4vw,38px);line-height:1.1;margin:10px 0 10px;font-weig
 /* ---------- Inhalt ---------- */
 main{padding:24px 0 10px}
 .layout{display:grid;gap:22px}
+.layout>*{min-width:0}
 @media(min-width:940px){
   .layout{grid-template-columns:1fr 430px;column-gap:30px;align-items:start}
   #nearSec{grid-column:1;grid-row:1}
@@ -89,7 +90,7 @@ h2{font-size:16.5px;margin:0;font-weight:700;letter-spacing:-.01em}
 .sechead{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;flex-wrap:wrap}
 .count{color:var(--soft);font-size:12.5px}
 .ghost{margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--muted);
- border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+ border-radius:999px;padding:7px 13px;min-height:40px;display:inline-flex;align-items:center;font-size:12.5px;cursor:pointer;font-family:inherit}
 .ghost:hover{border-color:#c3d2c9;color:var(--ink)}
 
 .cards{display:grid;gap:10px}
@@ -101,12 +102,13 @@ h2{font-size:16.5px;margin:0;font-weight:700;letter-spacing:-.01em}
  font-weight:750;font-size:13.5px;display:flex;align-items:center;justify-content:center}
 .card.top .rank{background:var(--accent);color:#2a1f04}
 .cbody{flex:1;min-width:0}
-.cname{font-weight:650;font-size:14.8px;line-height:1.3;margin:0 0 3px}
-.caddr{color:var(--muted);font-size:13.2px;margin:0}
+.cname{font-weight:650;font-size:14.8px;line-height:1.3;margin:0 0 3px;overflow-wrap:anywhere}
+.caddr{color:var(--muted);font-size:13.2px;margin:0;overflow-wrap:anywhere}
 .cact{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-.cact a{display:inline-flex;align-items:center;min-height:34px;font-size:12.8px;text-decoration:none;
+.cact a{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:12.8px;text-decoration:none;
  color:var(--green-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
  background:#fbfcfb;white-space:nowrap;font-weight:600}
+.cact a svg{width:14px;height:14px}
 .cact a:hover{border-color:#b9d2c5;background:#f1f8f4}
 .dist{flex:0 0 auto;text-align:right;padding-left:2px}
 .dist b{display:block;font-size:17.5px;font-weight:750;color:var(--green);letter-spacing:-.02em;white-space:nowrap}
@@ -118,6 +120,14 @@ h2{font-size:16.5px;margin:0;font-weight:700;letter-spacing:-.01em}
 #map{height:min(58vh,420px);border-radius:var(--r);box-shadow:var(--shadow);z-index:1}
 @media(min-width:940px){#map{height:min(72vh,620px)}}
 .leaflet-container{font:inherit}
+.leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
+.leaflet-container a.leaflet-popup-close-button{width:40px;height:40px;line-height:40px;font-size:20px}
+.leaflet-popup-content{margin:14px 36px 14px 16px}
+.pop-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pop-act a{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 11px;border:1px solid var(--line);
+ border-radius:999px;background:#fbfcfb;color:var(--green-2);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+.pop-act a:hover{border-color:#b9d2c5;background:#f1f8f4}
+.pop-act a svg{width:14px;height:14px}
 
 .searchrow{display:flex;gap:8px;margin-bottom:11px}
 #q{flex:1;min-width:0;padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:#fff;
@@ -129,10 +139,17 @@ h2{font-size:16.5px;margin:0;font-weight:700;letter-spacing:-.01em}
 .item:last-child{border-bottom:0}
 .item:hover{background:#f7faf8}
 .item .who{flex:1;min-width:0}
-.nm{font-weight:600;font-size:14.5px;display:block;line-height:1.3}
-.ad{color:var(--muted);font-size:13px}
+.nm{font-weight:600;font-size:14.5px;display:block;line-height:1.3;overflow-wrap:anywhere}
+.ad{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.iright{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.iact{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .dm{flex:0 0 auto;font-size:13px;font-weight:750;color:var(--green-2);background:#eef5f0;
  border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(max-width:619px){
+ .card{gap:10px;padding:12px}
+ .item{gap:10px;padding:12px}
+ .iright{flex-direction:column;align-items:flex-end;gap:6px}
+}
 .empty{padding:22px 16px;color:var(--soft);font-size:14px}
 
 footer{border-top:1px solid var(--line);margin-top:20px;padding:20px 0 40px;color:var(--soft);font-size:12.3px}
@@ -144,31 +161,35 @@ footer p{margin:4px 0;max-width:78ch}
  box-shadow:0 0 0 2px rgba(26,115,232,.35)}
 
 /* ---------- Auswahl / Teilen ---------- */
-.chk{flex:0 0 32px;width:32px;height:32px;border-radius:9px;border:2px solid #b7c7bd;background:#fff;cursor:pointer;touch-action:manipulation;
- padding:0;display:flex;align-items:center;justify-content:center;color:transparent;font-family:inherit;margin-top:1px}
-.chk svg{width:15px;height:15px}
+.chk{flex:0 0 40px;width:40px;height:40px;border-radius:10px;border:2px solid #b7c7bd;background:#fff;cursor:pointer;touch-action:manipulation;
+ padding:0;display:flex;align-items:center;justify-content:center;color:transparent;font-family:inherit}
+.chk svg{width:16px;height:16px}
 .chk.on{background:var(--green-2);border-color:var(--green-2);color:#fff}
-.chk:focus-visible,.cact button:focus-visible,.sbar button:focus-visible{outline:3px solid rgba(240,192,74,.9);outline-offset:2px}
+.chk:focus-visible,.cact button:focus-visible,.cact a:focus-visible,.shr:focus-visible,.pop-act a:focus-visible,.sbar button:focus-visible{outline:3px solid rgba(240,192,74,.9);outline-offset:2px}
 .item.on,.card.on{background:#f1f8f4}
 .card.on{border-color:rgba(20,96,63,.45)}
-.cact button,.shr{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-size:12.8px;color:var(--green-2);
+.cact button,.shr{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:12.8px;color:var(--green-2);
  border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fbfcfb;white-space:nowrap;font-weight:600;
- cursor:pointer;font-family:inherit}
+ text-decoration:none;cursor:pointer;font-family:inherit}
 .cact button:hover,.shr:hover{border-color:#b9d2c5;background:#f1f8f4}
 .cact button svg,.shr svg{width:14px;height:14px}
-.shr{min-height:40px;min-width:40px;justify-content:center;padding:4px 10px;flex:0 0 auto}
-.cact button{min-height:40px}
+.shr{min-width:40px;justify-content:center;padding:4px 10px;flex:0 0 auto}
 .pin.sel{background:#d93025;width:17px;height:17px;box-shadow:0 0 0 1px rgba(120,20,10,.6)}
 .sbar{position:fixed;left:10px;right:10px;margin:0 auto;max-width:560px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2000;
  display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
  background:var(--green);color:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .sbar[hidden]{display:none}
 .sbar .cnt:before{content:'✓ '}
-.sbar .cnt{font-weight:700;font-size:14px;padding:0 6px;flex:1 1 auto;min-width:0;white-space:nowrap}
+.sbar .cnt{font-weight:700;font-size:14px;padding:0 6px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 12px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;
  font-family:inherit;background:rgba(255,255,255,.14);color:#fff}
 .sbar button.main{background:var(--accent);color:#20180a}
 .sbar button:hover{filter:brightness(1.1)}
+@media(max-width:420px){
+ .sbar{padding:8px 10px;gap:5px}
+ .sbar .cnt{font-size:13px;padding:0 2px}
+ .sbar button{padding:10px 9px;font-size:13px}
+}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2100;
  background:#16211c;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);
  max-width:calc(100vw - 30px);text-align:center}
@@ -271,15 +292,19 @@ function dist(d){
  if(d<0.95) return Math.max(30,Math.round(d*1000/10)*10).toString().replace(/\./g,'')+' m';
  if(d<10) return d.toFixed(1).replace('.',',')+' km';
  return Math.round(d).toString()+' km';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function addr(g){return [g.s,(g.p+' '+g.c).trim()].filter(Boolean).join(', ');}
 /* Google-Maps-Standort (Pin auf der Karte), keine Routenplanung */
 function place(g){return 'https://www.google.com/maps/search/?api=1&query='+g.a+','+g.o;}
+/* Google-Maps-Route (Navigation); mit Bezugspunkt als Start, sonst Handy-Standort */
+function route(g){return 'https://www.google.com/maps/dir/?api=1&destination='+g.a+','+g.o+'&travelmode=driving'+(ref?'&origin='+ref.lat+','+ref.lon:'');}
 const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>';
+const ROUTE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
 const CHK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 G.forEach((g,i)=>g._i=i);
 const sel=new Set();
 function chk(g){const on=sel.has(g._i);
- return '<button type="button" class="chk'+(on?' on':'')+'" data-chk="'+g._i+'" role="checkbox" aria-checked="'+on+'" aria-label="'+g.n.replace(/"/g,'&quot;')+' auswählen">'+CHK_ICON+'</button>';}
+ return '<button type="button" class="chk'+(on?' on':'')+'" data-chk="'+g._i+'" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(g.n)+' auswählen">'+CHK_ICON+'</button>';}
 
 const map=L.map('map',{scrollWheelZoom:false}).setView([51.3,10.2],6);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
@@ -289,9 +314,13 @@ const pinStd=L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[13
 const pinSel=L.divIcon({className:'',html:'<div class="pin sel"></div>',iconSize:[17,17],iconAnchor:[8,8]});
 const pinMe=L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]});
 
+function popupHtml(g){
+ return '<strong>'+esc(g.n)+'</strong><br>'+esc(addr(g))+
+  '<div class="pop-act"><a href="'+place(g)+'" target="_blank" rel="noopener">In Google Maps öffnen</a>'+
+  '<a href="'+route(g)+'" target="_blank" rel="noopener" aria-label="Route zu '+esc(g.n)+' in Google Maps">'+ROUTE_ICON+'Route</a></div>';
+}
 G.forEach(g=>{
- g._mk=L.marker([g.a,g.o],{icon:pinStd,title:g.n}).addTo(map)
-  .bindPopup('<strong>'+g.n+'</strong><br>'+addr(g)+'<br><a href="'+place(g)+'" target="_blank" rel="noopener">In Google Maps öffnen</a>');
+ g._mk=L.marker([g.a,g.o],{icon:pinStd,title:g.n}).addTo(map).bindPopup(()=>popupHtml(g));
 });
 let ref=null, refMk=null, refCircle=null;
 
@@ -302,10 +331,11 @@ const statusEl=document.getElementById('status'), mapNote=document.getElementByI
 
 function actions(g){
  let a='<a href="'+place(g)+'" target="_blank" rel="noopener">Google Maps</a>'+
+       '<a href="'+route(g)+'" target="_blank" rel="noopener" data-route="'+g._i+'" aria-label="Route zu '+esc(g.n)+' in Google Maps">'+ROUTE_ICON+'Route</a>'+
        '<button type="button" data-share="'+g._i+'">'+SHARE_ICON+'Teilen</button>';
  if(g.t)a+='<a href="tel:'+g.t.replace(/[^+0-9]/g,'')+'">Anrufen</a>';
- if(g.e)a+='<a href="mailto:'+g.e+'">E-Mail</a>';
- if(g.u)a+='<a href="'+g.u+'" target="_blank" rel="noopener">Website</a>';
+ if(g.e)a+='<a href="mailto:'+esc(g.e)+'">E-Mail</a>';
+ if(g.u)a+='<a href="'+esc(g.u)+'" target="_blank" rel="noopener">Website</a>';
  return a;
 }
 function renderNear(){
@@ -316,7 +346,7 @@ function renderNear(){
  nearList.innerHTML=near5.map((g,i)=>
   '<article class="card'+(i===0?' top':'')+(sel.has(g._i)?' on':'')+'">'+
    chk(g)+'<div class="rank">'+(i+1)+'</div>'+
-   '<div class="cbody"><p class="cname">'+g.n+'</p><p class="caddr">'+addr(g)+'</p>'+
+   '<div class="cbody"><p class="cname">'+esc(g.n)+'</p><p class="caddr">'+esc(addr(g))+'</p>'+
     '<div class="cact">'+actions(g)+'</div></div>'+
    '<div class="dist"><b>'+dist(g._d)+'</b><span>Luftlinie</span></div>'+
   '</article>').join('');
@@ -331,9 +361,12 @@ function renderList(){
  document.getElementById('listTitle').textContent=(ref&&!f)?'Alle nach Entfernung':'Alle Gemeinden';
  listEl.innerHTML=rows.length?rows.map(g=>
   '<div class="item'+(sel.has(g._i)?' on':'')+'" data-i="'+g._i+'">'+chk(g)+
-   '<div class="who"><span class="nm">'+g.n+'</span><span class="ad">'+addr(g)+'</span></div>'+
-   (ref?'<span class="dm">'+dist(g._d)+'</span>':'')+
-   '<button type="button" class="shr" data-share="'+g._i+'" aria-label="'+g.n.replace(/"/g,'&quot;')+' teilen">'+SHARE_ICON+'</button>'+
+   '<div class="who"><span class="nm">'+esc(g.n)+'</span><span class="ad">'+esc(addr(g))+'</span></div>'+
+   '<div class="iright">'+(ref?'<span class="dm">'+dist(g._d)+'</span>':'')+
+    '<div class="iact">'+
+     '<a class="shr" href="'+route(g)+'" target="_blank" rel="noopener" data-route="'+g._i+'" aria-label="Route zu '+esc(g.n)+' in Google Maps" title="Route">'+ROUTE_ICON+'</a>'+
+     '<button type="button" class="shr" data-share="'+g._i+'" aria-label="'+esc(g.n)+' teilen" title="Teilen">'+SHARE_ICON+'</button>'+
+    '</div></div>'+
   '</div>').join(''):'<div class="empty">Nichts gefunden. Andere Schreibweise oder nur die PLZ versuchen.</div>';
 }
 listEl.addEventListener('click',e=>{
@@ -386,6 +419,8 @@ function handleAct(e){
  if(c){e.stopPropagation();toggle(+c.dataset.chk);return true;}
  const s=e.target.closest('[data-share]');
  if(s){e.stopPropagation();doShare([G[+s.dataset.share]]);return true;}
+ const r=e.target.closest('[data-route],a');
+ if(r){e.stopPropagation();return true;}
  return false;
 }
 nearList.addEventListener('click',handleAct);
@@ -405,7 +440,7 @@ function setRef(lat,lon,label,zoom){
  ref={lat,lon,label};
  G.forEach(g=>g._d=km([lat,lon],[g.a,g.o]));
  const near=G.slice().sort((a,b)=>a._d-b._d).slice(0,25), nearSet=new Set(near);
- G.forEach(g=>{g._near=nearSet.has(g);g._mk.setIcon(pinFor(g));});
+ G.forEach(g=>{g._near=nearSet.has(g);g._mk.setIcon(pinFor(g));if(g._mk.isPopupOpen()===true)g._mk.setPopupContent(popupHtml(g));});
  if(refMk)refMk.remove(); if(refCircle)refCircle.remove();
  refMk=L.marker([lat,lon],{icon:pinMe}).addTo(map).bindPopup('Dein Bezugspunkt');
  refCircle=L.circle([lat,lon],{radius:10000,color:'#1a73e8',weight:1,opacity:.45,fillColor:'#1a73e8',fillOpacity:.05}).addTo(map);
@@ -417,7 +452,7 @@ function setRef(lat,lon,label,zoom){
 function clearRef(){
  ref=null;
  if(refMk){refMk.remove();refMk=null;} if(refCircle){refCircle.remove();refCircle=null;}
- G.forEach(g=>{delete g._d;g._near=false;g._mk.setIcon(pinFor(g));});
+ G.forEach(g=>{delete g._d;g._near=false;g._mk.setIcon(pinFor(g));if(g._mk.isPopupOpen()===true)g._mk.setPopupContent(popupHtml(g));});
  nearSec.hidden=true;renderList();syncSel();map.setView([51.3,10.2],6);
  mapNote.textContent='ganze Bundesrepublik';msg('');
  addrInput.value='';addrbox.classList.remove('has');
@@ -455,7 +490,7 @@ window.addEventListener('orientationchange',()=>{if(!sugg.hidden)setTimeout(plac
 function showSugg(items){
  shown=items;
  if(!items.length){sugg.hidden=true;sugg.innerHTML='';return;}
- sugg.innerHTML=items.map((it,i)=>'<div data-i="'+i+'"><strong>'+it.main+'</strong><small>'+it.sub+'</small></div>').join('');
+ sugg.innerHTML=items.map((it,i)=>'<div data-i="'+i+'"><strong>'+esc(it.main)+'</strong><small>'+esc(it.sub)+'</small></div>').join('');
  placeSugg();
  sugg.hidden=false;
  sugg.querySelectorAll('div').forEach(d=>d.onclick=()=>{
