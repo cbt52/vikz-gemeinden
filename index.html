@@ -296,10 +296,8 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function addr(g){return [g.s,(g.p+' '+g.c).trim()].filter(Boolean).join(', ');}
 /* Google-Maps-Standort (Pin auf der Karte), keine Routenplanung */
 function place(g){return 'https://www.google.com/maps/search/?api=1&query='+g.a+','+g.o;}
-/* Google-Maps-Route (Navigation); mit Bezugspunkt als Start, sonst Handy-Standort */
-function route(g){return 'https://www.google.com/maps/dir/?api=1&destination='+g.a+','+g.o+'&travelmode=driving'+(ref?'&origin='+ref.lat+','+ref.lon:'');}
 const SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>';
-const ROUTE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
+const ROUTE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const CHK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 G.forEach((g,i)=>g._i=i);
 const sel=new Set();
@@ -317,7 +315,7 @@ const pinMe=L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,1
 function popupHtml(g){
  return '<strong>'+esc(g.n)+'</strong><br>'+esc(addr(g))+
   '<div class="pop-act"><a href="'+place(g)+'" target="_blank" rel="noopener">In Google Maps öffnen</a>'+
-  '<a href="'+route(g)+'" target="_blank" rel="noopener" aria-label="Route zu '+esc(g.n)+' in Google Maps">'+ROUTE_ICON+'Route</a></div>';
+  '</div>';
 }
 G.forEach(g=>{
  g._mk=L.marker([g.a,g.o],{icon:pinStd,title:g.n}).addTo(map).bindPopup(()=>popupHtml(g));
@@ -331,7 +329,6 @@ const statusEl=document.getElementById('status'), mapNote=document.getElementByI
 
 function actions(g){
  let a='<a href="'+place(g)+'" target="_blank" rel="noopener">Google Maps</a>'+
-       '<a href="'+route(g)+'" target="_blank" rel="noopener" data-route="'+g._i+'" aria-label="Route zu '+esc(g.n)+' in Google Maps">'+ROUTE_ICON+'Route</a>'+
        '<button type="button" data-share="'+g._i+'">'+SHARE_ICON+'Teilen</button>';
  if(g.t)a+='<a href="tel:'+g.t.replace(/[^+0-9]/g,'')+'">Anrufen</a>';
  if(g.e)a+='<a href="mailto:'+esc(g.e)+'">E-Mail</a>';
@@ -364,7 +361,7 @@ function renderList(){
    '<div class="who"><span class="nm">'+esc(g.n)+'</span><span class="ad">'+esc(addr(g))+'</span></div>'+
    '<div class="iright">'+(ref?'<span class="dm">'+dist(g._d)+'</span>':'')+
     '<div class="iact">'+
-     '<a class="shr" href="'+route(g)+'" target="_blank" rel="noopener" data-route="'+g._i+'" aria-label="Route zu '+esc(g.n)+' in Google Maps" title="Route">'+ROUTE_ICON+'</a>'+
+     '<a class="shr" href="'+place(g)+'" target="_blank" rel="noopener" data-route="'+g._i+'" aria-label="Standort von '+esc(g.n)+' in Google Maps" title="Standort in Google Maps">'+ROUTE_ICON+'</a>'+
      '<button type="button" class="shr" data-share="'+g._i+'" aria-label="'+esc(g.n)+' teilen" title="Teilen">'+SHARE_ICON+'</button>'+
     '</div></div>'+
   '</div>').join(''):'<div class="empty">Nichts gefunden. Andere Schreibweise oder nur die PLZ versuchen.</div>';
